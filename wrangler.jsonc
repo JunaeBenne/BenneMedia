@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "bennemedia",
+  "account_id": "b70d0f0e840b9c0c7ae7a8e52317eac3",
   "compatibility_date": "2026-10-30",
   "send_email": [
     {
@@ -8,7 +9,7 @@
     },
   ],
   "vars": {
-    "CONTACT_FROM": "Junae Benne <junaebenne@gmail.com>",
+    "CONTACT_FROM": "BMS Contact/Lead <contact@bennemediasolutions.com>",
     "CONTACT_TO": "junaebenne@gmail.com",
   },
   "images": {
@@ -18,6 +19,13 @@
     {
       "binding": "SESSION",
       "id": "460911cd73f4440e8d9adfccb340bc5e",
+    },
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "bms-quiz",
+      "database_id": "52a9e0dc-b20f-46e4-bb69-4fe2a5be7d51",
     },
   ],
 }

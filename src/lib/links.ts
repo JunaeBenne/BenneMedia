@@ -37,6 +37,8 @@ const COLLECTION_ROUTES: Record<string, string> = {
   article: "/articles",
 };
 
+export const QUIZ_ROUTE = "/tools/launch-superpower";
+
 const SITE_LABELS = {
   quiz: "Take the Quiz",
   booking: "Book a Call",
@@ -46,7 +48,6 @@ const SITE_LABELS = {
 
 export interface SiteUrls {
   bookingUrl: string | undefined;
-  quizUrl?: string;
 }
 
 function pageHref(page: NonNullable<LinkData["page"]>): string | undefined {
@@ -73,7 +74,7 @@ export function resolveLink(
   } else if (link.kind === "site" && link.site) {
     href =
       link.site === "quiz"
-        ? urls.quizUrl
+        ? QUIZ_ROUTE
         : link.site === "consult"
           ? urls.bookingUrl
           : link.site === "booking"

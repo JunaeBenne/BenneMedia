@@ -8,15 +8,13 @@ import Ctas from "../components/Ctas.astro";
 import Img from "../components/Img.astro";
 import Marquee from "../components/sections/Marquee.astro";
 import Statement from "../components/sections/Statement.astro";
+import LaunchQuiz from "../components/quiz/LaunchQuiz";
 import { getOrganizationSchema } from "../lib/schema";
+import { getQuizLinks } from "../lib/quiz";
 import { getHome } from "../lib/home";
 
 const h = await getHome();
-const typeform = h.quiz?.typeformId
-  ? `https://form.typeform.com/to/${h.quiz.typeformId}?typeform-medium=embed-snippet`
-  : undefined;
-const exp = h.expertise;
-const wideLast = exp.length % 2 === 1;
+const quizLinks = await getQuizLinks(Astro.site ?? Astro.url.origin);
 const org = await getOrganizationSchema(Astro.site ?? Astro.url.origin);
 ---
 
@@ -75,15 +73,9 @@ const org = await getOrganizationSchema(Astro.site ?? Astro.url.origin);
               )}
               {h.quiz.body && <p>{h.quiz.body}</p>}
             </div>
-            {typeform && (
-              <div class="embed-card glass-card" data-scroll data-delay="120ms">
-                <iframe
-                  src={typeform}
-                  title={h.quiz.embedTitle ?? "Quiz"}
-                  loading="lazy"
-                />
-              </div>
-            )}
+            <div class="embed-card glass-card" data-scroll data-delay="120ms">
+              <LaunchQuiz client:visible compact links={quizLinks} />
+            </div>
           </div>
         </section>
       )

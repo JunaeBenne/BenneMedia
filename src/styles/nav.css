@@ -126,6 +126,21 @@
   width: 70%;
 }
 
+.navbar .nav-link:focus-visible,
+.navbar .navbar-brand:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+  box-shadow: none;
+  border-radius: var(--radius-sm);
+  background: rgb(var(--cyan-rgb) / 0.12);
+}
+
+.navbar .navbar-toggler:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
 /* Active: white, underline stays */
 .navbar .navbar-nav .nav-link.active {
   color: var(--text);

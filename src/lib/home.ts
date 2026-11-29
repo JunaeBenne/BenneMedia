@@ -9,7 +9,7 @@ const QUERY = `*[_type == "homePage"][0]{
   heroImage${IMG}, heroCaption, heroHeading, heroSub,
   heroCtas[]${LINK_FIELDS},
   intro${STATEMENT},
-  quiz{heading, lead, options, body, typeformId, embedTitle},
+  quiz{heading, lead, options, body, cardText, embedTitle},
   about{image${IMG}, heading, paragraphs, cta${LINK_FIELDS}},
   goals${STATEMENT},
   expertiseHeading, expertiseIntro,
@@ -40,8 +40,8 @@ interface Raw {
     lead?: string;
     options?: string[];
     body?: string;
-    typeformId?: string;
-    embedTitle?: string;
+    cardText?: string;
+    buttonLabel?: string;
   };
   about?: {
     image: Img;

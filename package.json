@@ -25,7 +25,9 @@
     "bootstrap": "^5.3.9",
     "groq": "^6.24.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "survey-core": "^3.2.8",
+    "survey-react-ui": "^3.2.8"
   },
   "devDependencies": {
     "@sanity/vision": "^6.24.0",

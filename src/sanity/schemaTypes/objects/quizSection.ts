@@ -1,6 +1,6 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
 
-/** Copy plus the embedded Typeform quiz. */
+/** Copy plus the embedded quiz. */
 export const quizSection = defineType({
   name: "quizSection",
   title: "Quiz Section",
@@ -26,24 +26,16 @@ export const quizSection = defineType({
     }),
     defineField({ name: "body", title: "Paragraph", type: "text", rows: 4 }),
     defineField({
-      name: "typeformId",
-      title: "Typeform ID",
-      type: "string",
-      description:
-        "Just the ID from the form link (the part after typeform.com/to/). The page builds the embed address.",
-      validation: (Rule) =>
-        Rule.required().custom((value) =>
-          value && /^[A-Za-z0-9]+$/.test(value)
-            ? true
-            : "Letters and numbers only, not the full URL"
-        ),
+      name: "cardText",
+      title: "Card Text",
+      type: "text",
+      rows: 3,
     }),
     defineField({
-      name: "embedTitle",
-      title: "Embed Title",
+      name: "buttonLabel",
+      title: "Button Label",
       type: "string",
-      description: "Read aloud by screen readers.",
-      initialValue: "Launch Strategy Quiz",
+      initialValue: "Take the Quiz",
     }),
   ],
   preview: { select: { title: "heading" } },

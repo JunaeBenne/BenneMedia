@@ -1,13 +1,11 @@
 /* ========================================================================
    QUIZ.CSS
-   Quiz copy + embed. Home page.
+   1. Home page quiz section: copy on the left, the quiz embedded on the right.
+   2. The quiz itself (home embed and /tools/launch-superpower).
+   Needs base.css.
    ======================================================================== */
 
-/* ========================================================================
-   QUIZ: copy on the left, embedded quiz on the right
-   (bullet lists are the shared .quiz-copy ul rule in base.css)
-   ======================================================================== */
-
+/* ---------- 1. Home section ---------- */
 .quiz-grid {
   display: grid;
   grid-template-columns: 1fr 1.1fr;
@@ -21,23 +19,53 @@
 
 .quiz-copy ul {
   margin: 0 0 1.25rem;
+  padding-left: 1.25rem;
+  font-size: 1.0625rem;
+  color: var(--text-2);
 }
 
-/* Frame around the embed. Height is reserved up front so the page doesn't
-     jump when the iframe loads; set --embed-h to match your quiz. */
-.embed-card {
-  --embed-h: 600px;
+.quiz-copy li {
+  margin-bottom: 0.6rem;
+  padding-left: 0.25rem;
+}
 
-  padding: 0.75rem;
+.quiz-copy li::marker {
+  color: var(--mint);
+}
+
+/* Frame around the embedded quiz. Min-height keeps the page from jumping
+   when the quiz hydrates. */
+.embed-card {
+  padding: clamp(1rem, 2.5vw, 1.75rem);
   overflow: hidden;
 }
 
-.embed-card iframe {
-  display: block;
-  width: 100%;
-  height: var(--embed-h);
-  border: 0;
-  border-radius: var(--radius-md);
+.embed-card .quiz-root {
+  min-height: 24rem;
+  scroll-margin-top: 6rem;
+}
+
+/* Tighter spacing in the card so six answers fit without a tall embed */
+.embed-card .quiz-shell-inner,
+.embed-card .quiz-shell-inner .sd-root-modern {
+  --sjs-base-unit: 6px;
+}
+.embed-card .quiz-shell-inner .sd-progress {
+  margin-bottom: 1rem;
+}
+.embed-card .quiz-shell-inner .sd-element__title,
+.embed-card .quiz-shell-inner .sd-question__title {
+  font-size: 1.25rem;
+}
+.embed-card .quiz-shell-inner .sd-selectbase__item .sd-selectbase__label {
+  padding: 0.55rem 0.85rem;
+}
+.embed-card .quiz-shell-inner .sd-item__control-label {
+  font-size: 0.9375rem;
+}
+.embed-card .quiz-shell-inner .sd-footer,
+.embed-card .quiz-shell-inner .sd-body__navigation {
+  margin-top: 1rem;
 }
 
 /* Don't lift an interactive embed on hover */
@@ -55,7 +83,987 @@
 
 @media (max-width: 575.98px) {
   .embed-card {
-    --embed-h: 680px; /* quizzes run taller when the width narrows */
-    padding: 0.5rem;
+    padding: 0.75rem;
+  }
+}
+
+/* ---------- 2. Launch Superpower quiz ---------- */
+
+.quiz-section {
+  padding-block: 0 var(--space-lg);
+}
+.quiz-root {
+  scroll-margin-top: 6rem;
+}
+
+/* Panel for the stand-alone page. Same surface as .glass-card, without the hover lift. */
+.quiz-panel {
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  background: rgb(var(--surface-rgb) / 0.7);
+  border: 1px solid rgb(var(--lavender-rgb) / 0.2);
+  border-radius: var(--radius-lg);
+}
+
+/* ---------- SurveyJS theme ----------
+   The same values are applied from quiz/theme.ts. SurveyJS defines its own
+   variables on .sd-root-modern, inside our wrapper, so they must be set there
+   too or they never win. */
+.quiz-shell-inner,
+.quiz-shell-inner .sd-root-modern {
+  --sjs-general-backcolor: transparent;
+  --sjs-general-backcolor-dim: transparent;
+  --sjs-general-backcolor-dim-light: transparent;
+  --sjs-general-forecolor: var(--text);
+  --sjs-general-forecolor-light: var(--text-2);
+  --sjs-general-dim-forecolor: var(--text-2);
+  --sjs-general-dim-forecolor-light: var(--text-2);
+  --sjs-primary-backcolor: var(--mint);
+  --sjs-primary-backcolor-light: rgb(var(--mint-rgb) / 0.15);
+  --sjs-primary-backcolor-dark: var(--mint);
+  --sjs-primary-forecolor: var(--bg);
+  --sjs-primary-forecolor-light: var(--bg);
+  --sjs-secondary-backcolor: var(--lavender);
+  --sjs-secondary-forecolor: var(--bg);
+  --sjs-editor-background: rgb(var(--surface-rgb) / 0.9);
+  --sjs-editorpanel-backcolor: rgb(var(--surface-rgb) / 0.9);
+  --sjs-editorpanel-hovercolor: rgb(var(--lavender-rgb) / 0.12);
+  --sjs-questionpanel-backcolor: transparent;
+  --sjs-questionpanel-hovercolor: transparent;
+  --sjs-border-default: rgb(var(--lavender-rgb) / 0.3);
+  --sjs-border-light: rgb(var(--lavender-rgb) / 0.2);
+  --sjs-corner-radius: var(--radius-sm);
+  --sjs-base-unit: 8px;
+  --sjs-font-family: var(--font-body);
+  --sjs-font-size: 16px;
+  --sjs-shadow-small: none;
+  --sjs-shadow-inner: none;
+  --sjs-special-red: #ff8a8a;
+  color: var(--text);
+}
+
+.quiz-shell-inner .sd-root-modern,
+.quiz-shell-inner .sd-body,
+.quiz-shell-inner .sd-page {
+  background: transparent;
+}
+.quiz-shell-inner .sd-container-modern {
+  margin: 0;
+}
+.quiz-shell-inner .sd-body {
+  padding-inline: 0;
+}
+
+/* Progress: thin mint bar */
+.quiz-shell-inner .sd-progress {
+  height: 4px;
+  margin-bottom: var(--space-md);
+  background: rgb(var(--lavender-rgb) / 0.2);
+  border-radius: var(--radius-full);
+}
+.quiz-shell-inner .sd-progress__bar {
+  height: 4px;
+  background: var(--gradient-badge);
+  border-radius: var(--radius-full);
+}
+
+/* Question title in the heading font */
+.quiz-shell-inner .sd-element__title,
+.quiz-shell-inner .sd-question__title,
+.quiz-shell-inner .sd-title {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: clamp(1.375rem, 3vw, 1.875rem);
+  line-height: 1.25;
+  color: var(--text);
+}
+.quiz-shell-inner .sd-description {
+  font-size: 0.9375rem;
+  color: var(--text-2);
+}
+
+/* Answers: selectable cards. Mint border + tint when chosen. */
+.quiz-shell-inner .sd-selectbase__label,
+.quiz-shell-inner .sd-item {
+  color: var(--text);
+}
+.quiz-shell-inner .sd-selectbase__item .sd-selectbase__label {
+  padding: 0.9rem 1.1rem;
+  background: rgb(var(--surface-rgb) / 0.9);
+  border: 1px solid rgb(var(--lavender-rgb) / 0.3);
+  border-radius: var(--radius-md);
+  transition:
+    border-color var(--t-fast),
+    background-color var(--t-fast);
+  cursor: pointer;
+}
+.quiz-shell-inner .sd-selectbase__item .sd-selectbase__label:hover {
+  border-color: rgb(var(--lavender-rgb) / 0.7);
+}
+.quiz-shell-inner .sd-selectbase__item .sd-item--checked,
+.quiz-shell-inner
+  .sd-selectbase__item
+  .sd-selectbase__label:has(input:checked) {
+  background: rgb(var(--mint-rgb) / 0.12);
+  border-color: var(--mint);
+}
+.quiz-shell-inner .sd-item__control-label {
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+
+/* Text input (email) */
+.quiz-shell-inner .sd-input {
+  color: var(--text);
+  background: rgb(var(--surface-rgb) / 0.9);
+  border: 1px solid rgb(var(--lavender-rgb) / 0.3);
+  border-radius: var(--radius-sm);
+}
+.quiz-shell-inner .sd-input::placeholder {
+  color: var(--text-2);
+}
+
+/* Navigation buttons match .btn: mint, black border, offset shadow. Back is the outline variant. */
+.quiz-shell-inner .sd-footer,
+.quiz-shell-inner .sd-body__navigation {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: var(--space-md);
+  padding: 0;
+}
+.quiz-shell-inner .sd-btn {
+  padding: 0.8rem 1.75rem;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--bg);
+  background-color: var(--mint);
+  border: 1px solid #000;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-btn);
+  transition:
+    transform var(--t-fast),
+    box-shadow var(--t-fast);
+}
+.quiz-shell-inner .sd-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 8px 9px 6px rgb(var(--lavender-rgb) / 0.7);
+}
+.quiz-shell-inner .sd-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 3px 3px 3px rgb(var(--lavender-rgb) / 0.7);
+}
+.quiz-shell-inner .sd-navigation__prev-btn {
+  color: var(--text);
+  background-color: transparent;
+  border-color: var(--mint);
+  box-shadow: none;
+}
+.quiz-shell-inner .sd-navigation__prev-btn:hover {
+  background-color: rgb(var(--mint-rgb) / 0.15);
+  box-shadow: none;
+}
+
+.quiz-shell-inner :focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .quiz-shell-inner .sd-page {
+    animation: quiz-in 0.25s ease both;
+  }
+  @keyframes quiz-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* ---- Fixes for SurveyJS defaults that won't give way ----
+   Higher specificity (.sd-root-modern) plus a few !important where the
+   vendor sheet uses them on state classes. */
+
+/* No dead space under the buttons */
+.quiz-shell-inner .sd-root-modern .sd-body,
+.quiz-shell-inner .sd-root-modern .sd-body__page {
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+.quiz-shell-inner .sd-root-modern .sd-body__navigation,
+.quiz-shell-inner .sd-root-modern .sd-footer {
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* Radio and checkbox markers: always visible, mint when chosen */
+.quiz-shell-inner .sd-root-modern .sd-item__decorator {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 2px solid rgb(var(--lavender-rgb) / 0.75) !important;
+}
+.quiz-shell-inner .sd-root-modern .sd-radio__decorator {
+  border-radius: 50%;
+}
+.quiz-shell-inner .sd-root-modern .sd-item--checked .sd-item__decorator,
+.quiz-shell-inner .sd-root-modern .sd-radio--checked .sd-item__decorator,
+.quiz-shell-inner
+  .sd-root-modern
+  .sd-selectbase__label:has(input:checked)
+  .sd-item__decorator {
+  background: var(--mint) !important;
+  border-color: var(--mint) !important;
+}
+.quiz-shell-inner
+  .sd-root-modern
+  .sd-radio--checked
+  .sd-radio__decorator::after,
+.quiz-shell-inner
+  .sd-root-modern/* ========================================================================
+  QUIZ.CSS
+  1. Home page quiz section: copy on the left, the quiz embedded on the right.
+  2. The quiz itself (home embed and /tools/launch-superpower).
+  Needs base.css.
+  ======================================================================== */
+
+/* ---------- 1. Home section ---------- */
+.quiz-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+}
+
+.quiz-copy h2 {
+  margin-bottom: 1.25rem;
+}
+
+.quiz-copy ul {
+  margin: 0 0 1.25rem;
+  padding-left: 1.25rem;
+  font-size: 1.0625rem;
+  color: var(--text-2);
+}
+
+.quiz-copy li {
+  margin-bottom: 0.6rem;
+  padding-left: 0.25rem;
+}
+
+.quiz-copy li::marker {
+  color: var(--mint);
+}
+
+/* Frame around the embedded quiz. Min-height keeps the page from jumping
+  when the quiz hydrates. */
+.embed-card {
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+  overflow: visible; /* a clipped card cuts off button focus rings and shadows */
+}
+
+.embed-card .quiz-root {
+  min-height: 24rem;
+  scroll-margin-top: 6rem;
+}
+
+/* Tighter spacing in the card so six answers fit without a tall embed */
+.embed-card .quiz-shell-inner,
+.embed-card .quiz-shell-inner .sd-root-modern {
+  --sjs-base-unit: 6px;
+}
+.embed-card .quiz-shell-inner .sd-progress {
+  margin-bottom: 1rem;
+}
+.embed-card .quiz-shell-inner .sd-element__title,
+.embed-card .quiz-shell-inner .sd-question__title {
+  font-size: 1.25rem;
+}
+.embed-card .quiz-shell-inner .sd-selectbase__item .sd-selectbase__label {
+  padding: 0.55rem 0.85rem;
+}
+.embed-card .quiz-shell-inner .sd-item__control-label {
+  font-size: 0.9375rem;
+}
+.embed-card .quiz-shell-inner .sd-footer,
+.embed-card .quiz-shell-inner .sd-body__navigation {
+  margin-top: 1rem;
+}
+
+/* Don't lift an interactive embed on hover */
+.glass-card.embed-card:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+@media (max-width: 991.98px) {
+  .quiz-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .embed-card {
+    padding: 0.75rem;
+  }
+}
+
+/* ---------- 2. Launch Superpower quiz ---------- */
+
+.quiz-section {
+  padding-block: 0 var(--space-lg);
+}
+.quiz-root {
+  scroll-margin-top: 6rem;
+}
+
+/* Panel for the stand-alone page. Same surface as .glass-card, without the hover lift. */
+.quiz-panel {
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  background: rgb(var(--surface-rgb) / 0.7);
+  border: 1px solid rgb(var(--lavender-rgb) / 0.2);
+  border-radius: var(--radius-lg);
+}
+
+/* ---------- SurveyJS theme ----------
+  The same values are applied from quiz/theme.ts. SurveyJS defines its own
+  variables on .sd-root-modern, inside our wrapper, so they must be set there
+  too or they never win. */
+.quiz-shell-inner,
+.quiz-shell-inner .sd-root-modern {
+  --sjs-general-backcolor: transparent;
+  --sjs-general-backcolor-dim: transparent;
+  --sjs-general-backcolor-dim-light: transparent;
+  --sjs-general-forecolor: var(--text);
+  --sjs-general-forecolor-light: var(--text-2);
+  --sjs-general-dim-forecolor: var(--text-2);
+  --sjs-general-dim-forecolor-light: var(--text-2);
+  --sjs-primary-backcolor: var(--mint);
+  --sjs-primary-backcolor-light: rgb(var(--mint-rgb) / 0.15);
+  --sjs-primary-backcolor-dark: var(--mint);
+  --sjs-primary-forecolor: var(--bg);
+  --sjs-primary-forecolor-light: var(--bg);
+  --sjs-secondary-backcolor: var(--lavender);
+  --sjs-secondary-forecolor: var(--bg);
+  --sjs-editor-background: rgb(var(--surface-rgb) / 0.9);
+  --sjs-editorpanel-backcolor: rgb(var(--surface-rgb) / 0.9);
+  --sjs-editorpanel-hovercolor: rgb(var(--lavender-rgb) / 0.12);
+  --sjs-questionpanel-backcolor: transparent;
+  --sjs-questionpanel-hovercolor: transparent;
+  --sjs-border-default: rgb(var(--lavender-rgb) / 0.3);
+  --sjs-border-light: rgb(var(--lavender-rgb) / 0.2);
+  --sjs-corner-radius: var(--radius-sm);
+  --sjs-base-unit: 8px;
+  --sjs-font-family: var(--font-body);
+  --sjs-font-size: 16px;
+  --sjs-shadow-small: none;
+  --sjs-shadow-inner: none;
+  --sjs-special-red: #ff8a8a;
+  color: var(--text);
+}
+
+.quiz-shell-inner .sd-root-modern,
+.quiz-shell-inner .sd-body,
+.quiz-shell-inner .sd-page {
+  background: transparent;
+}
+.quiz-shell-inner .sd-container-modern {
+  margin: 0;
+}
+.quiz-shell-inner .sd-body {
+  padding-inline: 0;
+}
+
+/* Progress: thin mint bar */
+.quiz-shell-inner .sd-progress {
+  height: 4px;
+  margin-bottom: var(--space-md);
+  background: rgb(var(--lavender-rgb) / 0.2);
+  border-radius: var(--radius-full);
+}
+.quiz-shell-inner .sd-progress__bar {
+  height: 4px;
+  background: var(--gradient-badge);
+  border-radius: var(--radius-full);
+}
+
+/* Question title in the heading font */
+.quiz-shell-inner .sd-element__title,
+.quiz-shell-inner .sd-question__title,
+.quiz-shell-inner .sd-title {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: clamp(1.375rem, 3vw, 1.875rem);
+  line-height: 1.25;
+  color: var(--text);
+}
+.quiz-shell-inner .sd-description {
+  font-size: 0.9375rem;
+  color: var(--text-2);
+}
+
+/* Answers: selectable cards. Mint border + tint when chosen. */
+.quiz-shell-inner .sd-selectbase__label,
+.quiz-shell-inner .sd-item {
+  color: var(--text);
+}
+.quiz-shell-inner .sd-selectbase__item .sd-selectbase__label {
+  padding: 0.9rem 1.1rem;
+  background: rgb(var(--surface-rgb) / 0.9);
+  border: 1px solid rgb(var(--lavender-rgb) / 0.3);
+  border-radius: var(--radius-md);
+  transition:
+    border-color var(--t-fast),
+    background-color var(--t-fast);
+  cursor: pointer;
+}
+.quiz-shell-inner .sd-selectbase__item .sd-selectbase__label:hover {
+  border-color: rgb(var(--lavender-rgb) / 0.7);
+}
+.quiz-shell-inner .sd-selectbase__item .sd-item--checked,
+.quiz-shell-inner
+  .sd-selectbase__item
+  .sd-selectbase__label:has(input:checked) {
+  background: rgb(var(--mint-rgb) / 0.12);
+  border-color: var(--mint);
+}
+.quiz-shell-inner .sd-item__control-label {
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+
+/* Text input (email) */
+.quiz-shell-inner .sd-input {
+  color: var(--text);
+  background: rgb(var(--surface-rgb) / 0.9);
+  border: 1px solid rgb(var(--lavender-rgb) / 0.3);
+  border-radius: var(--radius-sm);
+}
+.quiz-shell-inner .sd-input::placeholder {
+  color: var(--text-2);
+}
+
+/* Navigation buttons match .btn: mint, black border, offset shadow. Back is the outline variant. */
+.quiz-shell-inner .sd-footer,
+.quiz-shell-inner .sd-body__navigation {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: var(--space-md);
+  padding: 0;
+}
+.quiz-shell-inner .sd-btn {
+  padding: 0.8rem 1.75rem;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--bg);
+  background-color: var(--mint);
+  border: 1px solid #000;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-btn);
+  transition:
+    transform var(--t-fast),
+    box-shadow var(--t-fast);
+}
+.quiz-shell-inner .sd-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 8px 9px 6px rgb(var(--lavender-rgb) / 0.7);
+}
+.quiz-shell-inner .sd-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 3px 3px 3px rgb(var(--lavender-rgb) / 0.7);
+}
+.quiz-shell-inner .sd-navigation__prev-btn {
+  color: var(--text);
+  background-color: transparent;
+  border-color: var(--mint);
+  box-shadow: none;
+}
+.quiz-shell-inner .sd-navigation__prev-btn:hover {
+  background-color: rgb(var(--mint-rgb) / 0.15);
+  box-shadow: none;
+}
+
+.quiz-shell-inner :focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .quiz-shell-inner .sd-page {
+    animation: quiz-in 0.25s ease both;
+  }
+  @keyframes quiz-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* ---- Fixes for SurveyJS defaults that won't give way ----
+  Higher specificity (.sd-root-modern) plus a few !important where the
+  vendor sheet uses them on state classes. */
+
+/* No dead space under the buttons */
+.quiz-shell-inner .sd-root-modern .sd-body,
+.quiz-shell-inner .sd-root-modern .sd-body__page {
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+/* Room around the buttons so the focus ring and the offset shadow aren't clipped */
+.quiz-shell-inner .sd-root-modern .sd-body__navigation,
+.quiz-shell-inner .sd-root-modern .sd-footer {
+  margin-bottom: 0;
+  padding: 6px 12px 14px 6px;
+}
+.quiz-shell-inner .sd-root-modern,
+.quiz-shell-inner .sd-root-modern .sd-container-modern,
+.quiz-shell-inner .sd-root-modern .sd-body,
+.quiz-shell-inner .sd-root-modern .sd-body__page,
+.quiz-shell-inner .sd-root-modern .sd-page {
+  overflow: visible;
+}
+
+/* Radio and checkbox markers: always visible, mint when chosen */
+.quiz-shell-inner .sd-root-modern .sd-item__decorator {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 2px solid rgb(var(--lavender-rgb) / 0.75) !important;
+}
+.quiz-shell-inner .sd-root-modern .sd-radio__decorator {
+  border-radius: 50%;
+}
+.quiz-shell-inner .sd-root-modern .sd-item--checked .sd-item__decorator,
+.quiz-shell-inner .sd-root-modern .sd-radio--checked .sd-item__decorator,
+.quiz-shell-inner
+  .sd-root-modern
+  .sd-selectbase__label:has(input:checked)
+  .sd-item__decorator {
+  background: var(--mint) !important;
+  border-color: var(--mint) !important;
+}
+.quiz-shell-inner
+  .sd-root-modern
+  .sd-radio--checked
+  .sd-radio__decorator::after,
+.quiz-shell-inner
+  .sd-root-modern
+  .sd-item--checked
+  .sd-radio__decorator::after {
+  background-color: var(--bg) !important;
+  box-shadow: none;
+}
+
+/* Buttons: auto width, right-aligned. SurveyJS switches to full-width
+  "mobile" buttons whenever its container is narrow, which the home card is. */
+.quiz-shell-inner .sd-root-modern .sd-body__navigation,
+.quiz-shell-inner .sd-root-modern .sd-footer {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1rem;
+}
+.quiz-shell-inner .sd-root-modern .sd-action-bar,
+.quiz-shell-inner .sd-root-modern .sd-action {
+  width: auto;
+  flex: 0 0 auto;
+  margin: 0;
+}
+.quiz-shell-inner .sd-root-modern .sd-navigation__prev-btn {
+  margin-right: auto;
+}
+.quiz-shell-inner .sd-root-modern .sd-btn {
+  width: auto;
+  min-width: 0;
+  flex: 0 0 auto;
+  color: var(--bg) !important;
+  background-color: var(--mint) !important;
+  border: 1px solid #000 !important;
+  box-shadow: var(--shadow-btn) !important;
+}
+.quiz-shell-inner .sd-root-modern .sd-btn:hover {
+  box-shadow: 8px 9px 6px rgb(var(--lavender-rgb) / 0.7) !important;
+}
+.quiz-shell-inner .sd-root-modern .sd-navigation__prev-btn {
+  color: var(--text) !important;
+  background-color: transparent !important;
+  border-color: var(--mint) !important;
+  box-shadow: none !important;
+}
+.quiz-shell-inner .sd-root-modern .sd-navigation__prev-btn:hover {
+  background-color: rgb(var(--mint-rgb) / 0.15) !important;
+  box-shadow: none !important;
+}
+
+.quiz-error {
+  color: #ff8a8a;
+  margin-bottom: 1rem;
+}
+
+/* ---------- Result ---------- */
+.quiz-result {
+  display: grid;
+  grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 2.5rem);
+  align-items: start;
+}
+
+.quiz-card {
+  padding: 1.25rem;
+  text-align: center;
+  background: rgb(var(--surface-rgb) / 0.9);
+  border: 1px solid rgb(var(--lavender-rgb) / 0.3);
+  border-radius: var(--radius-lg);
+}
+.quiz-card-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  margin-bottom: 1rem;
+}
+.quiz-card-art--placeholder {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 320 / 440;
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--mint);
+  border: 1px solid currentColor;
+}
+.quiz-card-label {
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+.quiz-card h2 {
+  margin: 0.25rem 0 0.5rem;
+  font-size: 1.75rem;
+}
+.quiz-card-tagline {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+.quiz-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0 0 1.25rem;
+}
+.quiz-facts dt {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+.quiz-facts dd {
+  margin: 0.25rem 0 0;
+  font-weight: 600;
+  color: var(--text);
+}
+.quiz-result-body h3 {
+  font-size: 1.25rem;
+}
+
+.quiz-rec {
+  padding: 1.25rem 1.5rem;
+  margin: 1.5rem 0;
+  background: rgb(var(--surface-rgb) / 0.9);
+  border: 1px solid rgb(var(--lavender-rgb) / 0.3);
+  border-radius: var(--radius-md);
+}
+.quiz-rec-label {
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+.quiz-rec h3 {
+  margin: 0.25rem 0 0.5rem;
+}
+
+.quiz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+.quiz-retake {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: var(--font-body);
+  color: var(--text-2);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.quiz-note {
+  margin-top: 1.5rem;
+  font-size: 0.8125rem;
+}
+
+/* Narrow containers (the home card) and phones: single column */
+/* Compact: the card turns landscape. Small art on the left, text on the right. */
+.quiz-result--compact {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+.quiz-result--compact .quiz-card {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  column-gap: 1rem;
+  align-items: center;
+  max-width: none;
+  margin: 0;
+  padding: 1rem;
+  text-align: left;
+}
+.quiz-result--compact .quiz-card-art {
+  grid-row: 1 / span 3;
+  margin: 0;
+}
+.quiz-result--compact .quiz-card-art--placeholder {
+  font-size: 1.5rem;
+}
+.quiz-result--compact .quiz-card h2 {
+  font-size: 1.5rem;
+  margin: 0.15rem 0 0.25rem;
+}
+
+@media (max-width: 767.98px) {
+  .quiz-result {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .quiz-card {
+    max-width: 16rem;
+    margin-inline: auto;
+  }
+}
+.sd-item--checked .sd-radio__decorator::after {
+  background-color: var(--bg) !important;
+  box-shadow: none;
+}
+.quiz-shell-inner
+  .sd-root-modern
+  .sd-selectbase__label:has(input:focus-visible),
+.quiz-shell-inner .sd-root-modern .sd-selectbase__label:focus-within {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+/* Buttons: auto width, right-aligned. SurveyJS switches to full-width
+   "mobile" buttons whenever its container is narrow, which the home card is. */
+.quiz-shell-inner .sd-root-modern .sd-body__navigation,
+.quiz-shell-inner .sd-root-modern .sd-footer {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1rem;
+}
+.quiz-shell-inner .sd-root-modern .sd-action-bar,
+.quiz-shell-inner .sd-root-modern .sd-action {
+  width: auto;
+  flex: 0 0 auto;
+  margin: 0;
+}
+.quiz-shell-inner .sd-root-modern .sd-navigation__prev-btn {
+  margin-right: auto;
+}
+.quiz-shell-inner .sd-root-modern .sd-btn {
+  width: auto;
+  min-width: 0;
+  flex: 0 0 auto;
+  color: var(--bg) !important;
+  background-color: var(--mint) !important;
+  border: 1px solid #000 !important;
+  box-shadow: var(--shadow-btn) !important;
+}
+.quiz-shell-inner .sd-root-modern .sd-btn:hover {
+  box-shadow: 8px 9px 6px rgb(var(--lavender-rgb) / 0.7) !important;
+}
+.quiz-shell-inner .sd-root-modern .sd-navigation__prev-btn {
+  color: var(--text) !important;
+  background-color: transparent !important;
+  border-color: var(--mint) !important;
+  box-shadow: none !important;
+}
+.quiz-shell-inner .sd-root-modern .sd-navigation__prev-btn:hover {
+  background-color: rgb(var(--mint-rgb) / 0.15) !important;
+  box-shadow: none !important;
+}
+
+.quiz-error {
+  color: #ff8a8a;
+  margin-bottom: 1rem;
+}
+
+/* ---------- Result ---------- */
+.quiz-result {
+  display: grid;
+  grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 2.5rem);
+  align-items: start;
+}
+
+.quiz-card {
+  padding: 1.25rem;
+  text-align: center;
+  background: rgb(var(--surface-rgb) / 0.9);
+  border: 1px solid rgb(var(--lavender-rgb) / 0.3);
+  border-radius: var(--radius-lg);
+}
+.quiz-card-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  margin-bottom: 1rem;
+}
+.quiz-card-art--placeholder {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 320 / 440;
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--mint);
+  border: 1px solid currentColor;
+}
+.quiz-card-label {
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+.quiz-card h2 {
+  margin: 0.25rem 0 0.5rem;
+  font-size: 1.75rem;
+}
+.quiz-card-tagline {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+.quiz-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0 0 1.25rem;
+}
+.quiz-facts dt {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+.quiz-facts dd {
+  margin: 0.25rem 0 0;
+  font-weight: 600;
+  color: var(--text);
+}
+.quiz-result-body h3 {
+  font-size: 1.25rem;
+}
+
+.quiz-rec {
+  padding: 1.25rem 1.5rem;
+  margin: 1.5rem 0;
+  background: rgb(var(--surface-rgb) / 0.9);
+  border: 1px solid rgb(var(--lavender-rgb) / 0.3);
+  border-radius: var(--radius-md);
+}
+.quiz-rec-label {
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+.quiz-rec h3 {
+  margin: 0.25rem 0 0.5rem;
+}
+
+.quiz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+.quiz-retake {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: var(--font-body);
+  color: var(--text-2);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.quiz-note {
+  margin-top: 1.5rem;
+  font-size: 0.8125rem;
+}
+
+/* Narrow containers (the home card) and phones: single column */
+/* Compact: the card turns landscape. Small art on the left, text on the right. */
+.quiz-result--compact {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+.quiz-result--compact .quiz-card {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  column-gap: 1rem;
+  align-items: center;
+  max-width: none;
+  margin: 0;
+  padding: 1rem;
+  text-align: left;
+}
+.quiz-result--compact .quiz-card-art {
+  grid-row: 1 / span 3;
+  margin: 0;
+}
+.quiz-result--compact .quiz-card-art--placeholder {
+  font-size: 1.5rem;
+}
+.quiz-result--compact .quiz-card h2 {
+  font-size: 1.5rem;
+  margin: 0.15rem 0 0.25rem;
+}
+
+@media (max-width: 767.98px) {
+  .quiz-result {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .quiz-card {
+    max-width: 16rem;
+    margin-inline: auto;
   }
 }

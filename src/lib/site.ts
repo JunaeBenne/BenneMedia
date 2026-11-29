@@ -26,7 +26,6 @@ export interface SiteSettings {
   logo?: SanityImageSource;
   footerLogo?: SanityImageSource;
   footerText?: string;
-  quizUrl?: string;
   bookingUrl?: string;
   orgDescription?: string;
   founderName?: string;
@@ -39,8 +38,7 @@ export interface SiteSettings {
 // One query for everything the layout needs. The dropdown contents come from
 // the collections, so a new case study or guide appears in the menu on its own.
 const QUERY = `*[_type == "siteSettings"][0]{
-  brandName, shortName, logo, footerLogo, footerText, quizUrl, bookingUrl, orgDescription, founderName,
-  "quizId": *[_type == "homePage"][0].quiz.typeformId,
+  brandName, shortName, logo, footerLogo, footerText, bookingUrl, orgDescription, founderName,
   navCta${LINK_FIELDS},
   socials[]{platform, url},
   footerColumns[]{heading, links[]${LINK_FIELDS}},
@@ -57,7 +55,6 @@ interface Raw extends Omit<
   nav?: {
     link?: LinkData;
   }[];
-  quizId?: string;
   socials?: SiteSettings["socials"];
   footerColumns?: { heading: string; links?: LinkData[] }[];
 }
@@ -71,18 +68,14 @@ export function getSiteSettings(): Promise<SiteSettings> {
       throw new Error(
         "No Site settings document found. Create and publish one in Studio first."
       );
-    const { nav, socials, footerColumns, navCta, quizId, ...rest } = raw;
+    const { nav, socials, footerColumns, navCta, ...rest } = raw;
 
     const urls: SiteUrls = {
-      quizUrl:
-        rest.quizUrl ||
-        (quizId ? `https://form.typeform.com/to/${quizId}` : undefined),
       bookingUrl: rest.bookingUrl,
     };
     const ok = (l: ResolvedLink | undefined): l is ResolvedLink => !!l;
     return {
       ...rest,
-      quizUrl: urls.quizUrl,
       navCta: resolveLink(navCta, urls),
       nav: (nav ?? []).flatMap((n) => {
         const l = n.link && resolveLink(n.link, urls);
@@ -112,6 +105,6 @@ export function isCurrent(href: string, pathname: string): boolean {
 
 /** For page loaders: `const link = await getLinkResolver(); link(data.cta)` */
 export async function getLinkResolver() {
-  const { quizUrl, bookingUrl } = await getSiteSettings();
-  return (l?: LinkData | null) => resolveLink(l, { quizUrl, bookingUrl });
+  const { bookingUrl } = await getSiteSettings();
+  return (l?: LinkData | null) => resolveLink(l, { bookingUrl });
 }

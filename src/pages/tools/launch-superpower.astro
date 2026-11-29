@@ -1,0 +1,28 @@
+---
+import "../../styles/text-sections.css";
+import "../../styles/quiz.css";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import LaunchQuiz from "../../components/quiz/LaunchQuiz";
+import { getQuizLinks } from "../../lib/quiz";
+import { INTRO } from "../../quiz/config";
+
+const links = await getQuizLinks(Astro.site ?? Astro.url.origin);
+---
+
+<BaseLayout title={INTRO.heading} description={INTRO.seoDescription}>
+  <main>
+    <section class="page-intro">
+      <div class="container">
+        <h1>{INTRO.heading}</h1>
+        <p>{INTRO.body}</p>
+      </div>
+    </section>
+    <section class="quiz-section">
+      <div class="container">
+        <div class="quiz-panel">
+          <LaunchQuiz client:load links={links} />
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
