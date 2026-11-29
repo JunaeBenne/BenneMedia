@@ -117,7 +117,10 @@ const described = p.topics.filter((t) => t.description);
             {
               p.topics.length > 0 && (
                 <fieldset class="choice-group">
-                  <legend>{p.topicLegend}</legend>
+                  <legend>
+                    {p.topicLegend}{" "}
+                    <span class="field-optional">(optional)</span>
+                  </legend>
                   <div class="choices">
                     {p.topics.map((t, i) => (
                       <div class="choice">
@@ -127,7 +130,6 @@ const described = p.topics.filter((t) => t.description);
                           name="topic"
                           value={t.value}
                           data-label={t.label}
-                          required={i === 0}
                         />
                         <label for={`topic-${t.value}`}>{t.label}</label>
                       </div>
