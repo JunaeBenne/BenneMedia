@@ -4,6 +4,7 @@ import { guidesPage } from "./guidesPage";
 import { caseStudiesPage } from "./caseStudiesPage";
 import { aboutPage } from "./aboutPage";
 import { contactPage } from "./contactPage";
+import { legalPage } from "./legalPage";
 
 export {
   homePage,
@@ -12,6 +13,7 @@ export {
   caseStudiesPage,
   aboutPage,
   contactPage,
+  legalPage,
 };
 
 /** One singleton document per page. Add the page here, then list it in the
@@ -23,4 +25,5 @@ export const pages = [
   caseStudiesPage,
   aboutPage,
   contactPage,
+  legalPage,
 ];

@@ -23,6 +23,7 @@ const LINKABLE_TYPES = [
   "servicePackage",
   "expertise",
   "article",
+  "legalPage",
 ];
 
 type Parent = { kind?: string } | undefined;

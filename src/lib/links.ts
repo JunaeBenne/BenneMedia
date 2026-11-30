@@ -35,6 +35,7 @@ const COLLECTION_ROUTES: Record<string, string> = {
   servicePackage: "/packages",
   expertise: "/expertise",
   article: "/articles",
+  legalPage: "/legal",
 };
 
 export const QUIZ_ROUTE = "/tools/launch-superpower";

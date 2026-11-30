@@ -214,14 +214,24 @@
 }
 
 /* Text input (email) */
-.quiz-shell-inner .sd-input {
+.quiz-shell-inner .sd-root-modern .sd-formbox__input {
   color: var(--text);
   background: rgb(var(--surface-rgb) / 0.9);
-  border: 1px solid rgb(var(--lavender-rgb) / 0.3);
   border-radius: var(--radius-sm);
+  box-shadow: none;
+  outline: 1px solid rgb(var(--lavender-rgb) / 0.5);
+  outline-offset: 0;
 }
-.quiz-shell-inner .sd-input::placeholder {
+.quiz-shell-inner .sd-root-modern .sd-formbox__input::placeholder {
   color: var(--text-2);
+}
+.quiz-shell-inner .sd-root-modern .sd-formbox__input:hover {
+  outline-color: rgb(var(--lavender-rgb) / 0.8);
+}
+.quiz-shell-inner .sd-root-modern .sd-formbox__input:focus,
+.quiz-shell-inner .sd-root-modern .sd-formbox__input:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
 }
 
 /* Navigation buttons match .btn: mint, black border, offset shadow. Back is the outline variant. */

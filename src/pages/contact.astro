@@ -6,7 +6,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { getContact } from "../lib/contact";
 
 const p = (await getContact())!;
-const described = p.topics.filter((t) => t.description);
+const described = p.topics.filter(
+  (t: { description: string }) => t.description
+);
 ---
 
 <BaseLayout
@@ -20,7 +22,7 @@ const described = p.topics.filter((t) => t.description);
         <section class="page-intro">
           <div class="container">
             <h1>{p.intro.heading}</h1>
-            {p.intro.paragraphs.map((t) => (
+            {p.intro.paragraphs.map((t: string) => (
               <p>{t}</p>
             ))}
             {p.intro.cta && (
@@ -47,11 +49,13 @@ const described = p.topics.filter((t) => t.description);
               <>
                 {p.topicsLead && <p>{p.topicsLead}</p>}
                 <ul class="statement-list">
-                  {described.map((t) => (
-                    <li>
-                      {t.label}: {t.description}
-                    </li>
-                  ))}
+                  {described.map(
+                    (t: { label: string; description: string }) => (
+                      <li>
+                        {t.label}: {t.description}
+                      </li>
+                    )
+                  )}
                 </ul>
               </>
             )
@@ -117,23 +121,28 @@ const described = p.topics.filter((t) => t.description);
             {
               p.topics.length > 0 && (
                 <fieldset class="choice-group">
-                  <legend>
-                    {p.topicLegend}{" "}
-                    <span class="field-optional">(optional)</span>
-                  </legend>
+                  <legend>{p.topicLegend}</legend>
                   <div class="choices">
-                    {p.topics.map((t, i) => (
-                      <div class="choice">
-                        <input
-                          type="radio"
-                          id={`topic-${t.value}`}
-                          name="topic"
-                          value={t.value}
-                          data-label={t.label}
-                        />
-                        <label for={`topic-${t.value}`}>{t.label}</label>
-                      </div>
-                    ))}
+                    {p.topics.map(
+                      (
+                        t: {
+                          value: string | number | string[] | null | undefined;
+                          label: unknown;
+                        },
+                        i: any
+                      ) => (
+                        <div class="choice">
+                          <input
+                            type="radio"
+                            id={`topic-${t.value}`}
+                            name="topic"
+                            value={t.value}
+                            data-label={t.label}
+                          />
+                          <label for={`topic-${t.value}`}>{t.label}</label>
+                        </div>
+                      )
+                    )}
                   </div>
                 </fieldset>
               )

@@ -1,0 +1,61 @@
+---
+// /legal/privacy-policy, /legal/terms, and any other Legal Page document.
+import "../../styles/text-sections.css";
+import "../../styles/legal.css";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { client } from "../../lib/sanity";
+import { renderLegalBody } from "../../lib/legal-body";
+
+interface LegalPage {
+  title: string;
+  slug: string;
+  updatedAt?: string;
+  body?: unknown[];
+}
+
+export async function getStaticPaths() {
+  const pages = await client.fetch<LegalPage[]>(
+    `*[_type == "legalPage" && defined(slug.current)]{title, "slug": slug.current, updatedAt, body}`
+  );
+  return pages.map((page: { slug: string }) => ({
+    params: { slug: page.slug },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props as { page: LegalPage };
+const html = renderLegalBody(page.body);
+// "2026-11-30" -> "November 30, 2026" (parsed as UTC so the day can't shift)
+const effective = page.updatedAt
+  ? new Intl.DateTimeFormat("en-US", {
+      dateStyle: "long",
+      timeZone: "UTC",
+    }).format(new Date(page.updatedAt))
+  : null;
+---
+
+<BaseLayout title={page.title}>
+  <main>
+    <section class="page-intro">
+      <div class="container">
+        <h1>{page.title}</h1>
+        {
+          effective && (
+            <p>
+              Effective <time datetime={page.updatedAt}>{effective}</time>
+            </p>
+          )
+        }
+      </div>
+    </section>
+    {
+      html && (
+        <section class="legal-section">
+          <div class="container">
+            <div class="legal-body" set:html={html} />
+          </div>
+        </section>
+      )
+    }
+  </main>
+</BaseLayout>

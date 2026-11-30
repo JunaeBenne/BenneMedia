@@ -184,7 +184,7 @@ export const SCORED_QUESTIONS: ScoredQuestion[] = [
       },
       {
         value: "ARC",
-        text: "Build a system that keeps working after the money is gone",
+        text: "Build a system that works after all the money is gone",
       },
     ],
   },

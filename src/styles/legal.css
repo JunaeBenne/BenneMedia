@@ -1,0 +1,47 @@
+/* ========================================================================
+   LEGAL.CSS  (/legal/[slug])
+   A readable column for policy text. Needs base.css and text-sections.css.
+   ======================================================================== */
+
+.legal-section {
+  padding-block: 0 var(--space-lg);
+}
+
+.legal-body {
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
+.legal-body h2 {
+  margin: 2.5rem 0 0.75rem;
+  font-size: 1.375rem;
+}
+
+.legal-body h3 {
+  margin: 1.75rem 0 0.5rem;
+  font-size: 1.125rem;
+}
+
+.legal-body p,
+.legal-body li {
+  line-height: 1.7;
+}
+
+.legal-body ul {
+  margin: 0 0 1.25rem;
+  padding-left: 1.25rem;
+}
+
+.legal-body li {
+  margin-bottom: 0.5rem;
+}
+.legal-body li::marker {
+  color: var(--mint);
+}
+
+.legal-body a {
+  color: var(--cyan);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere; /* long URLs must not push the page sideways */
+}
