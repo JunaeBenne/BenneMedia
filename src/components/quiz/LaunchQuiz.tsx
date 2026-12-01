@@ -32,6 +32,16 @@ export default function LaunchQuiz({
     const m = new Model(surveyJson);
     m.applyTheme(quizTheme);
     m.showCompletedPage = false; // we render the result ourselves
+    m.onTextMarkdown.add((_s, o) => {
+      const safe = o.text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+      o.html = safe.replace(
+        /\[([^\]]+)\]\((\/[^)\s]*)\)/g,
+        '<a href="$2">$1</a>'
+      );
+    });
     return m;
   }, [run]);
   const [done, setDone] = useState<Done | null>(null);

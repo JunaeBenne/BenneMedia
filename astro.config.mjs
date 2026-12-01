@@ -23,6 +23,11 @@ export default defineConfig({
     schema: {
       CONTACT_TO: envField.string({ context: "server", access: "secret" }),
       CONTACT_FROM: envField.string({ context: "server", access: "secret" }),
+      QUIZ_SALT: envField.string({
+        context: "server",
+        access: "secret",
+        optional: true,
+      }),
     },
   },
   integrations: [

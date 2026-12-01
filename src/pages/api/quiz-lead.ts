@@ -3,7 +3,7 @@
 // binding exists the route validates and returns { ok: true, stored: false }.
 import type { APIRoute } from "astro";
 import { env } from "cloudflare:workers";
-import { CONTACT_FROM, CONTACT_TO } from "astro:env/server";
+import { CONTACT_FROM, CONTACT_TO, QUIZ_SALT } from "astro:env/server";
 import {
   ARCHETYPES,
   BUDGETS,
@@ -62,15 +62,15 @@ async function sendLeadAlert(
   if (!e) return;
   const rows: [string, string][] = [
     ["Email", email],
-    ["Marketing consent", consent ? "Yes" : "No"],
+    ["Marketing Consent", consent ? "Yes" : "No"],
     ["Archetype", ARCHETYPES[archetype].name],
     ["Recommended", ROUTES[route].label],
     ["Industry", label(INDUSTRIES, a.q1)],
     ["Goal", label(GOALS[a.q1] ?? [], a.q2)],
     ["Stage", label(STAGES, a.q8)],
     ["Obstacle", label(OBSTACLES, a.q9)],
-    ["90-day budget", label(BUDGETS, a.q10)],
-    ["Support wanted", label(SUPPORT, a.q11)],
+    ["90-Day Budget", label(BUDGETS, a.q10)],
+    ["Support Wanted", label(SUPPORT, a.q11)],
   ];
   const html = rows
     .map(([k, v]) => `<p><strong>${k}:</strong> ${esc(v)}</p>`)
@@ -133,7 +133,8 @@ export const POST: APIRoute = async ({ request }) => {
 
   try {
     const ip = request.headers.get("CF-Connecting-IP") ?? "unknown";
-    const ipHash = await sha256(`quiz:${ip}`);
+    // Salted so a leaked table can't be reversed by hashing every IPv4 address.
+    const ipHash = await sha256(`quiz:${QUIZ_SALT ?? ""}:${ip}`);
     const since = Date.now() - 60 * 60 * 1000;
     const recent = await db
       .prepare(

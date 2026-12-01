@@ -56,29 +56,36 @@ export const surveyJson = {
       SUPPORT
     ),
     {
-      type: "text",
-      name: "email",
+      type: "panel",
+      name: "q12",
       title: "Where should we send your launch strategy?",
       description:
-        "Optional. Leave it blank to skip. You get your result either way.",
-      inputType: "email",
-      placeholder: "you@example.com",
-      isRequired: false,
-      validators: [
+        "Optional. Leave it blank to skip. You will see your result either way. See our [Privacy Policy](/legal/privacy-policy).",
+      elements: [
         {
-          type: "email",
-          text: "Please enter a valid email address, or leave it blank.",
+          type: "text",
+          name: "email",
+          title: "Email address",
+          inputType: "email",
+          placeholder: "you@example.com",
+          isRequired: false,
+          validators: [
+            {
+              type: "email",
+              text: "Please enter a valid email address, or leave it blank.",
+            },
+          ],
+        },
+        {
+          type: "boolean",
+          name: "marketingConsent",
+          title:
+            "Send me occasional launch marketing tips and offers. You can unsubscribe at any time.",
+          renderAs: "checkbox",
+          visibleIf: "{email} notempty",
+          isRequired: false,
         },
       ],
-    },
-    {
-      type: "boolean",
-      name: "marketingConsent",
-      title:
-        "Send me occasional launch marketing tips and offers. You can unsubscribe at any time.",
-      renderAs: "checkbox",
-      visibleIf: "{email} notempty",
-      isRequired: false,
     },
   ],
 };
