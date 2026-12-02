@@ -4,6 +4,7 @@
 import "../styles/text-sections.css";
 import "../styles/cards.css";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Statement from "../components/sections/Statement.astro";
 import Img from "../components/Img.astro";
 import { getWorkWithMe } from "../lib/work-with-me";
 import { getServiceSchemas } from "../lib/schema";
@@ -188,21 +189,6 @@ const services = await getServiceSchemas(
       )
     }
 
-    {
-      p.closingHeading && (
-        <section class="section statement statement--centered">
-          <div class="container statement-grid">
-            <h2 data-scroll>{p.closingHeading}</h2>
-            {p.closingCta && (
-              <div class="btn-row" data-scroll data-delay="100ms">
-                <a class="btn btn-lg" href={p.closingCta.href}>
-                  {p.closingCta.label}
-                </a>
-              </div>
-            )}
-          </div>
-        </section>
-      )
-    }
+    {p.closing && <Statement data={p.closing} centered />}
   </main>
 </BaseLayout>

@@ -16,10 +16,10 @@ interface Raw {
 
 export async function getContact() {
   const [page, link] = await Promise.all([
-    client.fetch<Raw>(`*[_type == "contactPage"][0]{
+    client.fetch(`*[_type == "contactPage"][0]{
       intro{heading, paragraphs, cta${LINK_FIELDS}}, topicsLead, topics[]{label, value, description},
       topicLegend, submitLabel, successMessage, errorMessage, seo
-    }`),
+    }`) as Promise<Raw | null>,
     getLinkResolver(),
   ]);
   if (!page) return null;

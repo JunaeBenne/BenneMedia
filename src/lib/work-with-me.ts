@@ -5,6 +5,8 @@ import type { Img } from "./home";
 
 const IMG = `{asset, alt, decorative, hotspot, crop}`;
 
+const STATEMENT = `{heading, paragraphs, ctas[]${LINK_FIELDS}}`;
+
 const QUERY = `*[_type == "workWithMePage"][0]{
   "slug": slug.current,
   intro{heading, paragraphs, cta${LINK_FIELDS}},
@@ -15,7 +17,7 @@ const QUERY = `*[_type == "workWithMePage"][0]{
   who{heading, intro, items},
   caseStudiesHeading,
   "caseStudies": caseStudies[]->{_id, title, "slug": slug.current, landscapeCover${IMG}, cardProblem, cardStrategy, cardResult},
-  closingHeading, closingCta${LINK_FIELDS},
+  closing${STATEMENT},
   seo,
   "defaults": *[_type == "siteSettings"][0]{closingHeading, defaultCta${LINK_FIELDS}}
 }`;
@@ -47,14 +49,13 @@ interface Raw {
     cardStrategy?: string;
     cardResult?: string;
   }[];
-  closingHeading?: string;
-  closingCta?: LinkData;
+  closing?: { heading: string; paragraphs?: string[]; ctas?: LinkData[] };
   seo?: { title?: string; description?: string; image?: Img };
   defaults?: { closingHeading?: string; defaultCta?: LinkData };
 }
 
 export async function getWorkWithMe() {
-  const raw = await client.fetch<Raw>(QUERY);
+  const raw: Raw | null = await client.fetch(QUERY);
   if (!raw) return null;
   const link = await getLinkResolver();
   return {
@@ -67,8 +68,13 @@ export async function getWorkWithMe() {
     packages: (raw.packages ?? []).filter(Boolean),
     paths: (raw.paths ?? []).map((p) => ({ ...p, cta: link(p.cta) })),
     caseStudies: (raw.caseStudies ?? []).filter(Boolean),
-    closingHeading: raw.closingHeading || raw.defaults?.closingHeading,
-    closingCta: link(raw.closingCta) ?? link(raw.defaults?.defaultCta),
+    closing: raw.closing && {
+      heading: raw.closing.heading,
+      paragraphs: raw.closing.paragraphs ?? [],
+      ctas: (raw.closing.ctas ?? [])
+        .map((c) => link(c))
+        .filter((c): c is ResolvedLink => !!c),
+    },
   };
 }
 

@@ -6,9 +6,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { getContact } from "../lib/contact";
 
 const p = (await getContact())!;
-const described = p.topics.filter(
-  (t: { description: string }) => t.description
-);
+const described = p.topics.filter((t) => t.description);
 ---
 
 <BaseLayout
@@ -49,13 +47,11 @@ const described = p.topics.filter(
               <>
                 {p.topicsLead && <p>{p.topicsLead}</p>}
                 <ul class="statement-list">
-                  {described.map(
-                    (t: { label: string; description: string }) => (
-                      <li>
-                        {t.label}: {t.description}
-                      </li>
-                    )
-                  )}
+                  {described.map((t) => (
+                    <li>
+                      {t.label}: {t.description}
+                    </li>
+                  ))}
                 </ul>
               </>
             )

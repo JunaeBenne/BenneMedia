@@ -1,9 +1,11 @@
-import { LINK_FIELDS, type LinkData } from "./links";
-import { client } from "./sanity";
+import { LINK_FIELDS, type LinkData, type ResolvedLink } from "./links";
+import { client, fetchSanity } from "./sanity";
 import { getLinkResolver } from "./site";
 import type { Img } from "./home";
 
 const IMG = `{asset, alt, decorative, hotspot, crop}`;
+
+const STATEMENT = `{heading, paragraphs, ctas[]${LINK_FIELDS}}`;
 
 interface Raw {
   intro?: { heading: string; paragraphs?: string[]; cta?: LinkData };
@@ -29,7 +31,7 @@ interface Raw {
     role?: string;
     avatar?: Img;
   }[];
-  closingCtas?: LinkData[];
+  closing?: { heading: string; paragraphs?: string[]; ctas?: LinkData[] };
   jobTitle?: string;
   profileLinks?: string[];
   seo?: { title?: string; description?: string; image?: Img };
@@ -47,7 +49,7 @@ export interface MediaItem {
 
 export async function getAbout() {
   const [page, media, link] = await Promise.all([
-    client.fetch<Raw>(`*[_type == "aboutPage"][0]{
+    client.fetch(`*[_type == "aboutPage"][0]{
       intro{heading, paragraphs, cta${LINK_FIELDS}},
       bio{image${IMG}, heading, paragraphs, cta${LINK_FIELDS}},
       experienceHeading, experience,
@@ -56,11 +58,11 @@ export async function getAbout() {
       "projects": projects[]->{_id, title, "slug": slug.current, landscapeCover${IMG}, cardProblem, cardStrategy, cardResult},
       testimonialsHeading,
       "testimonials": testimonials[]->{_id, quote, name, role, avatar},
-      closingCtas[]${LINK_FIELDS},
+      closing${STATEMENT},
       jobTitle, profileLinks,
       seo
-    }`),
-    client.fetch<MediaItem[]>(
+    }`) as Promise<Raw | null>,
+    fetchSanity<MediaItem[]>(
       `*[_type == "mediaAppearance" && featured == true] | order(date desc){_id, title, publication, type, date, logo, externalUrl}`
     ),
     getLinkResolver(),
@@ -81,9 +83,13 @@ export async function getAbout() {
     media: media.filter(Boolean),
     projects: (page.projects ?? []).filter(Boolean),
     testimonials: (page.testimonials ?? []).filter(Boolean),
-    closingCtas: (page.closingCtas ?? [])
-      .map((l) => link(l))
-      .filter((l): l is NonNullable<typeof l> => !!l),
+    closing: page.closing && {
+      heading: page.closing.heading,
+      paragraphs: page.closing.paragraphs ?? [],
+      ctas: (page.closing.ctas ?? [])
+        .map((l) => link(l))
+        .filter((l): l is ResolvedLink => !!l),
+    },
   };
 }
 

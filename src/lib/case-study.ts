@@ -1,5 +1,5 @@
 import { LINK_FIELDS, type LinkData } from "./links";
-import { client } from "./sanity";
+import { fetchSanity } from "./sanity";
 import { getLinkResolver } from "./site";
 import type { Img } from "./home";
 
@@ -30,21 +30,16 @@ interface Raw {
   closingBody?: string;
   closingCta?: LinkData;
   seo?: { title?: string; description?: string; image?: Img };
-  defaults?: {
-    closingHeading?: string;
-    closingBody?: string;
-    defaultCta?: LinkData;
-  };
 }
 
 export async function getCaseStudySlugs() {
-  return client.fetch<string[]>(
+  return fetchSanity<string[]>(
     `*[_type == "caseStudy" && defined(slug.current)].slug.current`
   );
 }
 
 export async function getCaseStudy(slug: string) {
-  const c = await client.fetch<Raw>(
+  const c = await fetchSanity<Raw>(
     `*[_type == "caseStudy" && slug.current == $slug][0]{
       title, developer, releaseDate, genres,
       "services": services[]->{title},
@@ -53,7 +48,6 @@ export async function getCaseStudy(slug: string) {
       gallery[]{image${IMG}, size},
       whatMoved, fieldNotes, landscapeCover${IMG}, description,
       closingHeading, closingBody, closingCta${LINK_FIELDS}, seo,
-      "defaults": *[_type == "siteSettings"][0]{closingHeading, closingBody, defaultCta${LINK_FIELDS}}
     }`,
     { slug }
   );
@@ -77,8 +71,8 @@ export async function getCaseStudy(slug: string) {
     heroCta: c.ctaText || "View on Steam",
     splitCta:
       c.wishlistCtaText || (released ? "Play on Steam" : "Wishlist on Steam"),
-    closingHeading: c.closingHeading || c.defaults?.closingHeading,
-    closingBody: c.closingBody || c.defaults?.closingBody,
-    closingCta: link(c.closingCta) || link(c.defaults?.defaultCta),
+    closingHeading: c.closingHeading,
+    closingBody: c.closingBody,
+    closingCta: link(c.closingCta),
   };
 }

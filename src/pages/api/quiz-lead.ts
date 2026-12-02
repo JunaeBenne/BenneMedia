@@ -80,7 +80,7 @@ async function sendLeadAlert(
       from: CONTACT_FROM,
       to: CONTACT_TO,
       replyTo: email,
-      subject: `New quiz lead: ${ARCHETYPES[archetype].name} (${ROUTES[route].label})`,
+      subject: `New Quiz Lead: ${ARCHETYPES[archetype].name} (${ROUTES[route].label})`,
       html,
     });
   } catch (err) {

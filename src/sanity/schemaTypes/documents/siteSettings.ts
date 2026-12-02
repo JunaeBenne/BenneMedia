@@ -253,31 +253,6 @@ export const siteSettings = defineType({
         defineField({ name: "cta", title: "Button", type: "link" }),
       ],
     }),
-    defineField({
-      name: "closingHeading",
-      title: "Default Closing Heading",
-      type: "string",
-      group: "defaults",
-    }),
-    defineField({
-      name: "closingBody",
-      title: "Default Closing Paragraph",
-      type: "text",
-      rows: 3,
-      group: "defaults",
-    }),
-    defineField({
-      name: "defaultCta",
-      title: "Default CTA",
-      type: "link",
-      group: "defaults",
-    }),
-    defineField({
-      name: "seo",
-      title: "Default SEO",
-      type: "seo",
-      group: "defaults",
-    }),
   ],
   preview: { prepare: () => ({ title: "Site Settings" }) },
 });

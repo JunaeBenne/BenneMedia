@@ -1,5 +1,5 @@
 import { LINK_FIELDS, type LinkData } from "./links";
-import { client } from "./sanity";
+import { fetchSanity } from "./sanity";
 import { getLinkResolver } from "./site";
 import type { Img } from "./home";
 
@@ -14,14 +14,14 @@ export interface GuideCard {
 }
 
 export async function getGuidesPage() {
-  const page = await client.fetch<{
+  const page = await fetchSanity<{
     intro?: { heading: string; paragraphs?: string[] };
     guidesHeading?: string;
     seo?: { title?: string; description?: string; image?: Img };
   }>(
     `*[_type == "guidesPage"][0]{intro{heading, paragraphs}, guidesHeading, seo}`
   );
-  const guides = await client.fetch<GuideCard[]>(
+  const guides = await fetchSanity<GuideCard[]>(
     `*[_type == "guide" && defined(slug.current)] | order(order asc){_id, title, "slug": slug.current, cover${IMG}, shortDescription}`
   );
   return {
@@ -36,7 +36,7 @@ export async function getGuidesPage() {
 }
 
 export async function getGuideSlugs() {
-  return client.fetch<string[]>(
+  return fetchSanity<string[]>(
     `*[_type == "guide" && defined(slug.current)].slug.current`
   );
 }
@@ -59,7 +59,7 @@ interface RawGuide {
 }
 
 export async function getGuide(slug: string) {
-  const g = await client.fetch<RawGuide>(
+  const g = await fetchSanity<RawGuide>(
     `*[_type == "guide" && slug.current == $slug][0]{
       title, cover${IMG}, shortDescription, fullDescription, whoItsFor, problemItSolves, whatsIncluded,
       faq[]{question, answer}, faqHeading, faqCta${LINK_FIELDS},

@@ -92,15 +92,9 @@ export const workWithMePage = defineType({
     }),
 
     defineField({
-      name: "closingHeading",
-      title: "Heading",
-      type: "string",
-      group: "closing",
-    }),
-    defineField({
-      name: "closingCta",
-      title: "Button",
-      type: "link",
+      name: "closing",
+      title: "Closing Section (Resource Shop)",
+      type: "statementSection",
       group: "closing",
     }),
 

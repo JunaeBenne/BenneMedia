@@ -2,7 +2,7 @@
 import "../styles/text-sections.css";
 import "../styles/cards.css";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Ctas from "../components/Ctas.astro";
+import Statement from "../components/sections/Statement.astro";
 import Img from "../components/Img.astro";
 import { formatDate, getAbout } from "../lib/about";
 import { getPersonSchema } from "../lib/schema";
@@ -233,16 +233,6 @@ const person = await getPersonSchema(Astro.site ?? Astro.url.origin, {
       )
     }
 
-    {
-      p.closingCtas.length > 0 && (
-        <section class="section" aria-label="Next steps">
-          <div class="container">
-            <div data-scroll>
-              <Ctas links={p.closingCtas} class="btn-row btn-row--center" />
-            </div>
-          </div>
-        </section>
-      )
-    }
+    {p.closing && <Statement data={p.closing} centered />}
   </main>
 </BaseLayout>

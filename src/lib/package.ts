@@ -1,5 +1,5 @@
 import { LINK_FIELDS, type LinkData, type ResolvedLink } from "./links";
-import { client } from "./sanity";
+import { fetchSanity } from "./sanity";
 import { getLinkResolver } from "./site";
 import type { Img } from "./home";
 
@@ -58,13 +58,13 @@ interface Raw {
 }
 
 export async function getPackageSlugs() {
-  return client.fetch<string[]>(
+  return fetchSanity<string[]>(
     `*[_type == "servicePackage" && defined(slug.current)].slug.current`
   );
 }
 
 export async function getPackage(slug: string) {
-  const p = await client.fetch<Raw>(
+  const p = await fetchSanity<Raw>(
     `*[_type == "servicePackage" && slug.current == $slug][0]{
       title, lead, heroDescription, intro, whoItsFor, included, problem, outcome,
       ctaHeading, cta${LINK_FIELDS}, faq[]{question, answer},

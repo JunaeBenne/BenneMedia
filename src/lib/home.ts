@@ -68,7 +68,7 @@ interface Raw {
 }
 
 export async function getHome() {
-  const raw = await client.fetch<Raw>(QUERY);
+  const raw: Raw | null = await client.fetch(QUERY);
   if (!raw)
     throw new Error(
       "No Home page document found. Create and publish one in Studio."

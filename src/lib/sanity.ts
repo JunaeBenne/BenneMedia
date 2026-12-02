@@ -13,3 +13,10 @@ const builder = createImageUrlBuilder(client);
 
 /** urlFor(image).width(800).auto('format').url() */
 export const urlFor = (source: SanityImageSource) => builder.image(source);
+
+export function fetchSanity<T>(
+  query: string,
+  params: Record<string, unknown> = {}
+): Promise<T> {
+  return client.fetch(query, params) as Promise<T>;
+}

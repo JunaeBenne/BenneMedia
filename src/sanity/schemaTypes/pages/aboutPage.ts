@@ -12,7 +12,7 @@ export const aboutPage = defineType({
     { name: "media", title: "Featured / Media" },
     { name: "projects", title: "Selected Projects" },
     { name: "testimonials", title: "Testimonials" },
-    { name: "closing", title: "Closing Buttons" },
+    { name: "closing", title: "Closing Section" },
     { name: "structured", title: "Structured Data" },
     { name: "seo", title: "SEO" },
   ],
@@ -90,12 +90,10 @@ export const aboutPage = defineType({
     }),
 
     defineField({
-      name: "closingCtas",
-      title: "Buttons",
-      type: "array",
+      name: "closing",
+      title: "Closing Section",
+      type: "statementSection",
       group: "closing",
-      of: [defineArrayMember({ type: "link" })],
-      validation: (Rule) => Rule.max(3),
     }),
 
     defineField({

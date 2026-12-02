@@ -1,5 +1,5 @@
 import type { SanityImageSource } from "@sanity/image-url";
-import { client } from "./sanity";
+import { fetchSanity } from "./sanity";
 import {
   LINK_FIELDS,
   resolveLink,
@@ -63,7 +63,7 @@ let cached: Promise<SiteSettings> | undefined;
 
 /** Fetched once per build / server start, not once per page. */
 export function getSiteSettings(): Promise<SiteSettings> {
-  cached ??= client.fetch<Raw>(QUERY).then((raw) => {
+  cached ??= fetchSanity<Raw>(QUERY).then((raw) => {
     if (!raw)
       throw new Error(
         "No Site settings document found. Create and publish one in Studio first."
